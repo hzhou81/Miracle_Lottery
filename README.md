@@ -83,6 +83,19 @@ python run_predict.py --name qlc   # 七乐彩
   - 大乐透：后区复式(5+3)3注、(5+4)6注
   - 七乐彩：基本号8码复式、全复式(8+2)
 
+### 4. Google Colab 一键运行
+
+不想配置本地环境，可以用 `Miracle_Lottery_Colab.ipynb` —— 把获取数据、训练、预测三步整合进同一个 notebook：
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/hzhou81/Miracle_Lottery/blob/main/Miracle_Lottery_Colab.ipynb)
+
+- 打开后从上到下依次运行单元格即可，无需在本地安装任何依赖
+- Colab 默认是 Python 3.13 + TensorFlow 2.21（Keras 3），不支持本项目的 `tensorflow-addons`（CRF）和 `tf.compat.v1` 图模式；
+  notebook 会自动用 [uv](https://docs.astral.sh/uv/) 创建 **Python 3.10 + TensorFlow 2.15.1 + tensorflow-addons 0.23.0** 的隔离环境，
+  三个脚本**原样**在该环境中以子进程运行（不修改 Colab 自带环境，也不改动仓库里的任何 `.py`）
+- `data/`、`model/` 不在仓库里：可直接在 Colab 上重新训练（步骤②），或上传本地打包的 `model/` + `data/` zip（notebook 内有对应单元格）
+- 首次运行需下载约 500MB 依赖（约 2~5 分钟），CPU 训练约 3~10 分钟
+
 ---
 
 ## GitHub Actions 自动运行
@@ -109,6 +122,7 @@ Miracle_Lottery/
 ├── modeling.py            # LSTM+CRF / LSTM 模型定义
 ├── run_train_model.py     # 模型训练与评估
 ├── run_predict.py         # 预测执行（含概率输出和复式方案）
+├── Miracle_Lottery_Colab.ipynb  # Google Colab 一键运行（数据/训练/预测）
 ├── requirements.txt       # Python 依赖
 ├── data/
 │   ├── ssq/               # 双色球训练数据

@@ -12,7 +12,9 @@ on:
 
 jobs:
   predict-lottery:
-    runs-on: ubuntu-latest
+    # 固定到 ubuntu-24.04：Python 3.8 没有 Ubuntu 26.04 的预编译包，
+    # 而 tensorflow==2.6.1 又要求 Python <= 3.9，无法直接升级 Python
+    runs-on: ubuntu-24.04
     permissions:
       contents: write
 
@@ -21,7 +23,7 @@ jobs:
       uses: actions/checkout@v4
 
     - name: Set up Python 3.8
-      uses: actions/setup-python@v4
+      uses: actions/setup-python@v5
       with:
         python-version: '3.8'
 
